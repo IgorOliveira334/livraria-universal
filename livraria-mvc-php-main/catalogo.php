@@ -50,16 +50,16 @@ require_once __DIR__ . '/csrf.php';
         <div class="flex items-center justify-between">
           <div>
             <h1 class="text-3xl md:text-4xl font-bold mb-2">Catálogo de Livros</h1>
-            <p class="text-lg opacity-90">Consulte os livros disponíveis de livros</p>
+            <p class="text-lg opacity-90">Explore os livros fictícios deste projeto de demonstração.</p>
           </div>
           <div class="hidden md:flex items-center space-x-4">
             <div class="bg-white/20 rounded-lg px-4 py-2">
               <i class="fas fa-truck mr-2"></i>
-              <span class="text-sm">Frete Grátis</span>
+              <span class="text-sm">Projeto demonstrativo</span>
             </div>
             <div class="bg-white/20 rounded-lg px-4 py-2">
               <i class="fas fa-shield-alt mr-2"></i>
-              <span class="text-sm">Compra Segura</span>
+              <span class="text-sm">Dados fictícios</span>
             </div>
           </div>
         </div>
@@ -199,14 +199,7 @@ require_once __DIR__ . '/csrf.php';
                   <option value="maior-preco" <?php echo (($_GET['ordem'] ?? '') === 'maior-preco') ? 'selected' : ''; ?>>Maior preço</option>
                   <option value="melhor-avaliados" <?php echo (($_GET['ordem'] ?? '') === 'melhor-avaliados') ? 'selected' : ''; ?>>Melhor avaliados</option>
                 </select>
-                <div class="flex border border-gray-300 rounded-lg">
-                  <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
-                    <i class="fas fa-th-large"></i>
-                  </button>
-                  <button class="px-3 py-2 text-primary bg-gray-100">
-                    <i class="fas fa-list"></i>
-                  </button>
-                </div>
+                
               </div>
             </div>
           </div>
@@ -283,11 +276,7 @@ require_once __DIR__ . '/csrf.php';
                 echo '<div class="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200 group">
                         <div class="relative">
                           <img src="./assets/images/' . $cover . '" alt="' . htmlspecialchars($book['title'], ENT_QUOTES, 'UTF-8') . '" class="w-full h-48 object-cover rounded-t-lg group-hover:scale-105 transition-transform duration-300">
-                          <div class="absolute top-2 right-2">
-                            <button class="bg-white/90 hover:bg-white text-gray-600 p-2 rounded-full shadow-sm transition-colors">
-                              <i class="fas fa-heart"></i>
-                            </button>
-                          </div>
+                          
                           <div class="absolute bottom-2 left-2">
                             
                           </div>
@@ -304,15 +293,14 @@ require_once __DIR__ . '/csrf.php';
                           <div class="flex items-center justify-between">
                             <div>
                               <span class="text-lg font-bold text-primary">R$ ' . number_format($book['price'], 2, ',', '.') . '</span>
-                              <span class="hidden text-gray-400 text-sm line-through ml-2">R$ ' . number_format($book['price'] * 1.25, 2, ',', '.') . '</span>
+                              
                             </div>
                             <a href="./livro.php?id=' . $book['id'] . '" class="bg-primary text-white px-3 py-1 rounded text-xs hover:bg-primary-hover transition-colors">
                               Ver
                             </a>
                           </div>
                           <div class="mt-2 text-xs text-gray-500">
-                            <i class="fas fa-truck mr-1"></i>
-                            Frete grátis
+                            Livro fictício para demonstração
                           </div>
                         </div>
                       </div>';
@@ -321,20 +309,7 @@ require_once __DIR__ . '/csrf.php';
             ?>
           </div>
 
-          <!-- Paginação -->
-          <div class="mt-8 flex justify-center">
-            <nav class="flex items-center space-x-2">
-              <button class="px-3 py-2 text-gray-500 hover:text-primary">
-                <i class="fas fa-chevron-left"></i>
-              </button>
-              <button class="px-3 py-2 bg-primary text-white rounded">1</button>
-              <button class="px-3 py-2 text-gray-500 hover:text-primary">2</button>
-              <button class="px-3 py-2 text-gray-500 hover:text-primary">3</button>
-              <button class="px-3 py-2 text-gray-500 hover:text-primary">
-                <i class="fas fa-chevron-right"></i>
-              </button>
-            </nav>
-          </div>
+
         </div>
       </div>
     </div>

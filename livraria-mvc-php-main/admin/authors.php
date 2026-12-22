@@ -255,6 +255,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
                               <i class="fas fa-edit mr-1"></i>Editar
                             </button>
                             <form action="../authorAction.php" method="POST" class="inline">
+                              <input type="hidden" name="csrf_token" value="' . htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') . '">
                               <input type="hidden" name="id_author" value="' . $authorBook['id_author'] . '">
                               <input type="hidden" name="id_book" value="' . $authorBook['id_book'] . '">
                               <button type="submit" name="deleteLink" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors duration-300" onclick="return confirm(\'Tem certeza que deseja remover esta relação?\')">

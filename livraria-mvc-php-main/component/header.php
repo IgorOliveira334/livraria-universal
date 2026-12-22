@@ -20,17 +20,17 @@ require_once __DIR__ . '/../csrf.php';
 <!-- Header Section -->
 <header class="bg-white shadow-lg sticky top-0 z-50">
   <div class="container mx-auto px-4">
-    <div class="flex items-center justify-between py-4">
+    <div class="flex items-center justify-between gap-2 py-3 sm:py-4">
       
       <!-- Logo -->
       <div class="flex items-center">
-        <a href="./index.php" class="flex items-center space-x-3 group">
-          <div class="bg-primary rounded-xl p-3 group-hover:bg-primary-hover transition-colors duration-300">
-            <i class="fas fa-book text-white text-2xl"></i>
+        <a href="./index.php" class="flex min-w-0 items-center gap-2 sm:gap-3 group">
+          <div class="shrink-0 bg-primary rounded-xl p-2 sm:p-3 group-hover:bg-primary-hover transition-colors duration-300">
+            <i class="fas fa-book text-white text-xl sm:text-2xl"></i>
           </div>
           <div>
-            <h1 class="text-2xl font-bold text-gray-800 group-hover:text-primary transition-colors duration-300">Livraria Universal</h1>
-            <p class="text-sm text-gray-500">Sua livraria online</p>
+            <h1 class="text-base sm:text-2xl font-bold leading-tight text-gray-800 group-hover:text-primary transition-colors duration-300 whitespace-nowrap">Livraria Universal</h1>
+            <p class="hidden sm:block text-sm text-gray-500">Projeto de portfólio</p>
           </div>
         </a>
       </div>
@@ -53,7 +53,7 @@ require_once __DIR__ . '/../csrf.php';
       </div>
 
       <!-- User Actions -->
-      <div class="flex items-center space-x-4">
+      <div class="flex shrink-0 items-center gap-1 sm:gap-3">
         
         <!-- Mobile Search Button -->
         <button class="md:hidden p-2 text-gray-600 hover:text-primary transition-colors duration-300" onclick="toggleMobileSearch()">
@@ -62,7 +62,7 @@ require_once __DIR__ . '/../csrf.php';
 
         <!-- User Menu -->
         <?php if (isset($_SESSION['email'])): ?>
-          <div class="flex items-center space-x-3">
+          <div class="flex items-center gap-1 sm:gap-3">
             <!-- User Info -->
             <div class="hidden sm:block text-right">
               <p class="text-sm font-medium text-gray-800"><?php echo htmlspecialchars($_SESSION['email']); ?></p>
@@ -73,7 +73,7 @@ require_once __DIR__ . '/../csrf.php';
             
             <!-- Dashboard/Library Button -->
             <?php if ($_SESSION['admin'] == 1): ?>
-              <a href="./admin/index.php" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-hover transition-colors duration-300 flex items-center">
+              <a href="./admin/index.php" class="bg-primary text-white px-2 sm:px-4 py-2 rounded-lg hover:bg-primary-hover transition-colors duration-300 flex items-center">
                 <i class="fas fa-tachometer-alt mr-2"></i>
                 <span class="hidden sm:inline">Dashboard</span>
               </a>
@@ -96,7 +96,7 @@ require_once __DIR__ . '/../csrf.php';
         <?php else: ?>
           <!-- Login/Register Buttons -->
           <div class="flex items-center space-x-3">
-            <a href="./login.php" class="text-gray-600 hover:text-primary transition-colors duration-300 px-4 py-2 rounded-lg hover:bg-gray-100">
+            <a href="./login.php" class="text-gray-600 hover:text-primary transition-colors duration-300 px-2 sm:px-4 py-2 rounded-lg hover:bg-gray-100">
               <i class="fas fa-sign-in-alt mr-2"></i>
               <span class="hidden sm:inline">Login</span>
             </a>

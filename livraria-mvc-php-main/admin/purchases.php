@@ -294,20 +294,13 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
               <label for="price" class="block text-sm font-medium text-gray-700 mb-2">
                 <i class="fas fa-dollar-sign mr-2 text-primary"></i>Preço
               </label>
-              <input type="number" id="price" name="price" step="0.01" placeholder="Digite o preço" required
+              <input type="number" id="price" name="price" step="0.01" placeholder="Calculado pelo catálogo" readonly
                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300">
             </div>
 
-            <!-- Status -->
-            <div>
-              <label for="status" class="block text-sm font-medium text-gray-700 mb-2">
-                <i class="fas fa-check-circle mr-2 text-primary"></i>Status
-              </label>
-              <select id="status" name="status" required
-                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300">
-                <option value="pending">Pendente</option>
-                <option value="completed">Concluída</option>
-              </select>
+            <div class="md:col-span-2 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-800">
+              O sistema registra as compras como concluídas. O preço é calculado automaticamente pelo valor atual do livro no catálogo.
+            </div>
             </div>
           </div>
 
@@ -361,7 +354,6 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
       document.getElementById('id_book').value = targetRow.dataset.bookId || '';
       const localizedPrice = cells[3].textContent.replace('R$ ', '').trim();
       document.getElementById('price').value = localizedPrice.replace(/\\./g, '').replace(',', '.');
-      document.getElementById('status').value = cells[5].textContent.trim() === 'Concluída' ? 'completed' : 'pending';
 
       // Update form title and buttons
       document.getElementById('formTitle').textContent = 'Editar Compra';

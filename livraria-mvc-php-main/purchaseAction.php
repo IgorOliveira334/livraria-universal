@@ -47,12 +47,16 @@ if ($isAdmin) {
             }
 
             if (isset($_POST['create'])) {
-                $purchaseController->createPurchase($idUser, $idBook, null);
+                if (!$purchaseController->createPurchase($idUser, $idBook, null)) {
+                    throw new InvalidArgumentException('Livro indisponível para compra.');
+                }
             } else {
                 if (!$id || $id < 1) {
                     throw new InvalidArgumentException('Compra inválida para edição.');
                 }
-                $purchaseController->updatePurchase($id, $idUser, $idBook, null);
+                if (!$purchaseController->updatePurchase($id, $idUser, $idBook, null)) {
+                    throw new InvalidArgumentException('Livro indisponível para compra.');
+                }
             }
         } else {
             throw new InvalidArgumentException('Operação não reconhecida.');
@@ -87,7 +91,7 @@ if (!$userId) {
 
 if (!$userController->makePurchase($idBook, $userId)) {
     http_response_code(404);
-    exit('Livro não encontrado ou indisponível.');
+    exit('Livro não encontrado, indisponível ou já adquirido.');
 }
 
 header('Location: ./index.php?purchase=success');

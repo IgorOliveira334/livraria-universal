@@ -47,7 +47,7 @@ class PurchaseDTO {
 
         try {
             $bookQuery = $this->con->prepare(
-                "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
+                "SELECT price FROM books WHERE id = :id_book AND is_active = 1" . ($this->con->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '')
             );
             $bookQuery->execute([':id_book' => $id_book]);
             $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
@@ -67,7 +67,7 @@ class PurchaseDTO {
                 return false;
             }
 
-            $sql = "INSERT INTO purchases (id_user, id_book, price, date) VALUES (:id_user, :id_book, :price, NOW())";
+            $sql = "INSERT INTO purchases (id_user, id_book, price, date) VALUES (:id_user, :id_book, :price, CURRENT_TIMESTAMP)";
             $stmt = $this->con->prepare($sql);
             $stmt->execute([
                 ':id_user' => $id_user,
@@ -90,7 +90,7 @@ class PurchaseDTO {
 
         try {
             $purchaseQuery = $this->con->prepare(
-                "SELECT id FROM purchases WHERE id = :id FOR UPDATE"
+                "SELECT id FROM purchases WHERE id = :id" . ($this->con->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '')
             );
             $purchaseQuery->execute([':id' => $id]);
 
@@ -100,7 +100,7 @@ class PurchaseDTO {
             }
 
             $bookQuery = $this->con->prepare(
-                "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
+                "SELECT price FROM books WHERE id = :id_book AND is_active = 1" . ($this->con->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '')
             );
             $bookQuery->execute([':id_book' => $id_book]);
             $book = $bookQuery->fetch(PDO::FETCH_ASSOC);

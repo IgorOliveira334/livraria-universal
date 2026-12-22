@@ -229,7 +229,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
                 $statusClass = $purchase['status'] == 'completed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800';
                 $statusText = $purchase['status'] == 'completed' ? 'Concluída' : 'Pendente';
                 
-                echo '<tr class="hover:bg-gray-50 transition-colors duration-200">
+                echo '<tr data-user-id="' . (int)$purchase['id_user'] . '" data-book-id="' . (int)$purchase['id_book'] . '" class="hover:bg-gray-50 transition-colors duration-200">
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">' . $purchase['id'] . '</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">' . htmlspecialchars($purchase['user_name']) . '</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">' . htmlspecialchars($purchase['book_title']) . '</td>
@@ -269,7 +269,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
           </h2>
         </div>
         
-        <form action="../purchaseAction.php" method="POST" class="p-6">
+        <form id="purchaseForm" action="../purchaseAction.php" method="POST" class="p-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- User ID -->
             <div>
@@ -357,9 +357,10 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
       
       // Fill form with purchase data
       document.getElementById('purchaseId').value = cells[0].textContent.trim();
-      document.getElementById('id_user').value = cells[1].textContent.trim();
-      document.getElementById('id_book').value = cells[2].textContent.trim();
-      document.getElementById('price').value = cells[3].textContent.replace('R$ ', '').replace(',', '.');
+      document.getElementById('id_user').value = targetRow.dataset.userId || '';
+      document.getElementById('id_book').value = targetRow.dataset.bookId || '';
+      const localizedPrice = cells[3].textContent.replace('R$ ', '').trim();
+      document.getElementById('price').value = localizedPrice.replace(/\\./g, '').replace(',', '.');
       document.getElementById('status').value = cells[5].textContent.trim() === 'Concluída' ? 'completed' : 'pending';
 
       // Update form title and buttons
@@ -369,12 +370,12 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
       document.getElementById('cancelBtn').classList.remove('hidden');
 
       // Scroll to form
-      document.querySelector('form').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('purchaseForm').scrollIntoView({ behavior: 'smooth' });
     }
 
     function cancelEdit() {
       // Reset form
-      document.querySelector('form').reset();
+      document.getElementById('purchaseForm').reset();
       document.getElementById('purchaseId').value = '';
 
       // Update form title and buttons

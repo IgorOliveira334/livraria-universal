@@ -24,8 +24,9 @@ class BookController
         $this->bookModel->deleteBook($id);
     }
 
-    function getAllBooks() {
-        $this->bookModel->getAllBooks();
+    public function getAllBooks()
+    {
+        return $this->bookModel->getAllBooks();
     }
 
     public function getAllActiveBooks()

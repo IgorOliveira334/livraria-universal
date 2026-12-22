@@ -42,23 +42,45 @@ class PurchaseDTO {
         return $result['active_customers'] ?: 0;
     }
 
-    public function createPurchase($id_user, $id_book, $price, $status = 'completed') {
+    public function createPurchase($id_user, $id_book, $price = null, $status = 'completed') {
+        $bookQuery = $this->con->prepare(
+            "SELECT price FROM books WHERE id = :id_book AND is_active = 1 LIMIT 1"
+        );
+        $bookQuery->execute([':id_book' => $id_book]);
+        $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+
+        if (!$book) {
+            return false;
+        }
+
         $sql = "INSERT INTO purchases (id_user, id_book, price, date) VALUES (:id_user, :id_book, :price, NOW())";
         $stmt = $this->con->prepare($sql);
-        $stmt->bindParam(':id_user', $id_user);
-        $stmt->bindParam(':id_book', $id_book);
-        $stmt->bindParam(':price', $price);
-        return $stmt->execute();
+        return $stmt->execute([
+            ':id_user' => $id_user,
+            ':id_book' => $id_book,
+            ':price' => $book['price']
+        ]);
     }
 
-    public function updatePurchase($id, $id_user, $id_book, $price, $status = 'completed') {
+    public function updatePurchase($id, $id_user, $id_book, $price = null, $status = 'completed') {
+        $bookQuery = $this->con->prepare(
+            "SELECT price FROM books WHERE id = :id_book AND is_active = 1 LIMIT 1"
+        );
+        $bookQuery->execute([':id_book' => $id_book]);
+        $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+
+        if (!$book) {
+            return false;
+        }
+
         $sql = "UPDATE purchases SET id_user = :id_user, id_book = :id_book, price = :price WHERE id = :id";
         $stmt = $this->con->prepare($sql);
-        $stmt->bindParam(':id', $id);
-        $stmt->bindParam(':id_user', $id_user);
-        $stmt->bindParam(':id_book', $id_book);
-        $stmt->bindParam(':price', $price);
-        return $stmt->execute();
+        return $stmt->execute([
+            ':id' => $id,
+            ':id_user' => $id_user,
+            ':id_book' => $id_book,
+            ':price' => $book['price']
+        ]);
     }
 
     public function deletePurchase($id) {

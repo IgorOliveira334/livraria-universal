@@ -57,3 +57,5 @@ jobs:
         run: mysql -h127.0.0.1 -uroot -proot < livraria-mvc-php-main/database_setup.sql
       - name: Run MySQL integration tests
         run: php livraria-mvc-php-main/tests/integration.php
+      - name: Run HTTP end-to-end smoke tests
+        run: bash livraria-mvc-php-main/tests/http_smoke.sh

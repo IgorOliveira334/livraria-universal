@@ -51,6 +51,8 @@ jobs:
         run: |
           find livraria-mvc-php-main -type f -name '*.js' -not -path '*/dist/*' -print0 |
             xargs -0 -r -n1 node --check
+      - name: Run security checks
+        run: php livraria-mvc-php-main/tests/security.php
       - name: Prepare test database
         run: mysql -h127.0.0.1 -uroot -proot < livraria-mvc-php-main/database_setup.sql
       - name: Run MySQL integration tests

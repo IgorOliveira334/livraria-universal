@@ -184,7 +184,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
                             <i class="fas fa-edit mr-1"></i>Editar
                           </button>
                           <form action="../bookAction.php" method="POST" class="inline">
-                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="csrf_token" value="' . htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') . '">
                             <input type="hidden" name="id" value="' . $book['id'] . '">
                             <button type="submit" name="delete" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors duration-300" onclick="return confirm(\'Tem certeza que deseja deletar este livro?\')">
                               <i class="fas fa-trash mr-1"></i>Deletar

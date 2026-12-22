@@ -1,3 +1,9 @@
+<?php
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+require_once __DIR__ . '/csrf.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -161,6 +167,7 @@
                                                 echo '<p class="flex-1 text-amber-700 bg-amber-50 border border-amber-200 py-4 px-6 rounded-xl">Este livro ainda não possui um PDF válido disponível para leitura.</p>';
                                             } else {
                                                 echo '<form action="./purchaseAction.php" method="POST" class="flex-1">
+                                                        <input type="hidden" name="csrf_token" value="' . htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') . '">
                                                         <input type="hidden" name="id_book" value="' . $book['id'] . '">
                                                         <input type="hidden" name="price" value="' . $book['price'] . '">
                                                         <button type="submit" name="buy" class="w-full bg-gradient-to-r from-primary to-primary-hover text-white py-4 px-6 rounded-xl font-semibold hover:from-primary-hover hover:to-primary transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center">

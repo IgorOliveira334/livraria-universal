@@ -119,7 +119,7 @@
 
             try {
                 $bookQuery = $this->con->prepare(
-                    "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
+                    "SELECT price FROM books WHERE id = :id_book AND is_active = 1" . ($this->con->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '')
                 );
                 $bookQuery->execute([':id_book' => $id_book]);
                 $book = $bookQuery->fetch(PDO::FETCH_ASSOC);

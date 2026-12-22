@@ -90,7 +90,7 @@ require_once __DIR__ . '/csrf.php';
                                 $emptyStars = 5 - $fullStars - ($halfStar ? 1 : 0);
                                 $starsHtml = str_repeat('<i class="fas fa-star"></i>', $fullStars) . ($halfStar ? '<i class="fas fa-star-half-alt"></i>' : '') . str_repeat('<i class="far fa-star"></i>', $emptyStars);
                                 $pdfName = !empty($book['file']) ? basename($book['file']) : '';
-                                $pdfPath = __DIR__ . '/assets/pdfs/' . $pdfName;
+                                $pdfPath = dirname(__DIR__) . '/private_uploads/pdfs/' . $pdfName;
                                 $hasValidPdf = $pdfName !== '' && is_file($pdfPath) && filesize($pdfPath) > 5 && file_get_contents($pdfPath, false, null, 0, 5) === '%PDF-';
                                 echo '<div class="relative group">
                                         <img src="./assets/images/' . $cover . '" class="w-full h-96 object-cover rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300" alt="' . htmlspecialchars($book['title'], ENT_QUOTES, 'UTF-8') . '">
@@ -159,7 +159,7 @@ require_once __DIR__ . '/csrf.php';
                                             $user = $userController->getIdByEmail($_SESSION['email']);
                                             $isPurchased = $bookController->isBookUser($_GET['id'], $user);
                                             if($isPurchased && $hasValidPdf) {
-                                                echo '<a href="./assets/pdfs/' . rawurlencode($pdfName) . '" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white py-4 px-6 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center">
+                                                echo '<a href="./download_book.php?id=' . (int) $book['id'] . '" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white py-4 px-6 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center">
                                                         <i class="fas fa-book-reader mr-2"></i>
                                                         Ler Livro
                                                       </a>';

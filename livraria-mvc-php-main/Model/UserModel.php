@@ -11,14 +11,8 @@
             return $this->userDTO->login($email, $password, $secret);
         }
         public function register($name, $email, $password, $admin, $secret) {
-            $aunthy = $this->userDTO->register($name, $email, $password, $admin, $secret);
-            if($aunthy == null)
-            {
-                $this->userDTO->login($email, $password, $secret);
-            } else {
-                return $aunthy;
-            }
-
+            // Authentication and redirect are handled by UserController after registration.
+            return $this->userDTO->register($name, $email, $password, $admin, $secret);
         }
 
         public function getIdByEmail($id) {

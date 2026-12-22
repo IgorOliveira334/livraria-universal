@@ -1,3 +1,7 @@
+<?php
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+require_once __DIR__ . '/csrf.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -48,6 +52,7 @@
         </div>
 
         <form action="./registerAunthy.php" method="POST" onsubmit="return validarFormulario()" class="space-y-6">
+          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
           <!-- Name Field -->
           <div class="space-y-2">
             <label for="nome" class="block text-sm font-medium text-gray-700">

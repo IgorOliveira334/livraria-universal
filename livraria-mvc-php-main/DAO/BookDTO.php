@@ -102,10 +102,10 @@ class BookDTO
                     books.*,
                     COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') as author
                 FROM 
-                    book_author
-                INNER JOIN 
-                    books ON book_author.id_book = books.id
-                INNER JOIN 
+                    books
+                LEFT JOIN 
+                    book_author ON book_author.id_book = books.id
+                LEFT JOIN 
                     authors ON book_author.id_author = authors.id
                 GROUP BY 
                     books.id;";

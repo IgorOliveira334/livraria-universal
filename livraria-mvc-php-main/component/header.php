@@ -1,5 +1,8 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+require_once __DIR__ . '/../csrf.php';
 ?>
 
 <!-- VLibras Accessibility -->
@@ -82,10 +85,13 @@ session_start();
             <?php endif; ?>
             
             <!-- Logout Button -->
-            <a href="./logout.php" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors duration-300 flex items-center">
-              <i class="fas fa-sign-out-alt mr-2"></i>
-              <span class="hidden sm:inline">Sair</span>
-            </a>
+            <form action="./logout.php" method="POST">
+              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+              <button type="submit" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors duration-300 flex items-center">
+                <i class="fas fa-sign-out-alt mr-2"></i>
+                <span class="hidden sm:inline">Sair</span>
+              </button>
+            </form>
           </div>
         <?php else: ?>
           <!-- Login/Register Buttons -->
@@ -150,9 +156,12 @@ session_start();
             </a>
           <?php endif; ?>
           
-          <a href="./logout.php" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-300">
-            <i class="fas fa-sign-out-alt mr-3"></i>Sair
-          </a>
+          <form action="./logout.php" method="POST">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+            <button type="submit" class="w-full text-left block px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-300">
+              <i class="fas fa-sign-out-alt mr-3"></i>Sair
+            </button>
+          </form>
         <?php else: ?>
           <a href="./login.php" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-300">
             <i class="fas fa-sign-in-alt mr-3"></i>Login

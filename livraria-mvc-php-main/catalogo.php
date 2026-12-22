@@ -50,7 +50,7 @@ require_once __DIR__ . '/csrf.php';
         <div class="flex items-center justify-between">
           <div>
             <h1 class="text-3xl md:text-4xl font-bold mb-2">Catálogo de Livros</h1>
-            <p class="text-lg opacity-90">Explore nossa coleção completa de livros</p>
+            <p class="text-lg opacity-90">Consulte os livros disponíveis de livros</p>
           </div>
           <div class="hidden md:flex items-center space-x-4">
             <div class="bg-white/20 rounded-lg px-4 py-2">
@@ -192,8 +192,8 @@ require_once __DIR__ . '/csrf.php';
                   <p class="text-gray-600 text-sm">Explore nossa coleção completa</p>
                 <?php endif; ?>
               </div>
-              <div class="flex items-center space-x-4">
-                <select id="ordemCatalogo" class="border border-gray-300 rounded-lg px-3 py-2 text-sm" onchange="const u=new URL(window.location);u.searchParams.set('ordem',this.value);window.location=u;">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                <select id="ordemCatalogo" class="min-w-0 w-full sm:w-auto border border-gray-300 rounded-lg px-3 py-2 text-sm" onchange="const u=new URL(window.location);u.searchParams.set('ordem',this.value);window.location=u;">
                   <option>Ordenar por</option>
                   <option value="menor-preco" <?php echo (($_GET['ordem'] ?? '') === 'menor-preco') ? 'selected' : ''; ?>>Menor preço</option>
                   <option value="maior-preco" <?php echo (($_GET['ordem'] ?? '') === 'maior-preco') ? 'selected' : ''; ?>>Maior preço</option>
@@ -289,7 +289,7 @@ require_once __DIR__ . '/csrf.php';
                             </button>
                           </div>
                           <div class="absolute bottom-2 left-2">
-                            <span class="bg-red-500 text-white px-2 py-1 rounded text-xs font-semibold">-20%</span>
+                            
                           </div>
                         </div>
                         <div class="p-4">
@@ -304,7 +304,7 @@ require_once __DIR__ . '/csrf.php';
                           <div class="flex items-center justify-between">
                             <div>
                               <span class="text-lg font-bold text-primary">R$ ' . number_format($book['price'], 2, ',', '.') . '</span>
-                              <span class="text-gray-400 text-sm line-through ml-2">R$ ' . number_format($book['price'] * 1.25, 2, ',', '.') . '</span>
+                              <span class="hidden text-gray-400 text-sm line-through ml-2">R$ ' . number_format($book['price'] * 1.25, 2, ',', '.') . '</span>
                             </div>
                             <a href="./livro.php?id=' . $book['id'] . '" class="bg-primary text-white px-3 py-1 rounded text-xs hover:bg-primary-hover transition-colors">
                               Ver

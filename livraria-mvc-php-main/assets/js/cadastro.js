@@ -18,8 +18,8 @@ function validarFormulario() {
       return false;
     }
   
-    // Validação da senha (mínimo de 6 caracteres)
-    if (senha.length < 6) {
+    // Validação da senha (mínimo de 8 caracteres)
+    if (senha.length < 8) {
       alert("A senha deve ter pelo menos 6 caracteres.");
       return false;
     }

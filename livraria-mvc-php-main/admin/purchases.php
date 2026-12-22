@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../csrf.php';
 if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
   header("Location: ../index.php");
   exit;
@@ -251,6 +252,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
                             <i class="fas fa-edit mr-1"></i>Editar
                           </button>
                           <form action="../purchaseAction.php" method="POST" class="inline">
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                             <input type="hidden" name="id" value="' . $purchase['id'] . '">
                             <button type="submit" name="delete" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors duration-300" onclick="return confirm(\'Tem certeza que deseja deletar esta compra?\')">
                               <i class="fas fa-trash mr-1"></i>Deletar
@@ -275,6 +277,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
         </div>
         
         <form id="purchaseForm" action="../purchaseAction.php" method="POST" class="p-6">
+          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- User ID -->
             <div>

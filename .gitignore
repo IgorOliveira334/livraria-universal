@@ -17,6 +17,7 @@ Desktop.ini
 *.swp
 *.swo
 
-# Arquivos locais que n„o devem ser publicados
+# Arquivos locais que n√£o devem ser publicados
 /livraria-mvc-php-main/Projeto Bd.rar
 /livraria-mvc-php-main/assets/pdfs/
+/private_uploads/

@@ -17,6 +17,7 @@ if (!$bookId || $bookId < 1) {
 }
 
 require_once __DIR__ . '/DAO/Connection.php';
+require_once __DIR__ . '/DAO/PrivateStorage.php';
 
 try {
     $query = $con->prepare(
@@ -44,7 +45,7 @@ if (!$book || empty($book['file'])) {
 }
 
 $fileName = basename((string) $book['file']);
-$filePath = dirname(__DIR__) . '/private_uploads/pdfs/' . $fileName;
+$filePath = private_pdf_storage_directory() . $fileName;
 
 if (!is_file($filePath) || !is_readable($filePath)) {
     http_response_code(404);

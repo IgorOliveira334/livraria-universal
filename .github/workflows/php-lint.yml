@@ -26,6 +26,7 @@ jobs:
           --health-timeout=5s
           --health-retries=10
     env:
+      LIVRARIA_DB_DRIVER: mysql
       LIVRARIA_DB_HOST: 127.0.0.1
       LIVRARIA_DB_PORT: 3306
       LIVRARIA_DB_NAME: bookstore
@@ -59,3 +60,25 @@ jobs:
         run: php livraria-mvc-php-main/tests/integration.php
       - name: Run HTTP end-to-end smoke tests
         run: bash livraria-mvc-php-main/tests/http_smoke.sh
+
+  sqlite-demo-tests:
+    name: SQLite local demo tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up PHP with SQLite
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_sqlite, fileinfo
+      - name: Validate PHP syntax
+        run: |
+          find livraria-mvc-php-main -type f -name '*.php' -print0 |
+            xargs -0 -r -n1 php -l
+      - name: Prepare local demo database
+        run: php livraria-mvc-php-main/scripts/setup_demo.php
+      - name: Run integration tests against SQLite
+        run: php livraria-mvc-php-main/tests/integration.php
+      - name: Run security checks
+        run: php livraria-mvc-php-main/tests/security.php

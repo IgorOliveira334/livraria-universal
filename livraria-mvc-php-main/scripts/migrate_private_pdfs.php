@@ -9,9 +9,10 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require_once __DIR__ . '/../DAO/Connection.php';
+require_once __DIR__ . '/../DAO/PrivateStorage.php';
 
 $publicDirectory = dirname(__DIR__) . '/assets/pdfs/';
-$privateDirectory = dirname(__DIR__, 2) . '/private_uploads/pdfs/';
+$privateDirectory = private_pdf_storage_directory();
 
 if (!is_dir($privateDirectory)
     && !mkdir($privateDirectory, 0750, true)

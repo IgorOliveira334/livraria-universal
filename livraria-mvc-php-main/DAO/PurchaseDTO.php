@@ -89,6 +89,16 @@ class PurchaseDTO {
         $this->con->beginTransaction();
 
         try {
+            $purchaseQuery = $this->con->prepare(
+                "SELECT id FROM purchases WHERE id = :id FOR UPDATE"
+            );
+            $purchaseQuery->execute([':id' => $id]);
+
+            if (!$purchaseQuery->fetch(PDO::FETCH_ASSOC)) {
+                $this->con->commit();
+                return false;
+            }
+
             $bookQuery = $this->con->prepare(
                 "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
             );
@@ -125,9 +135,8 @@ class PurchaseDTO {
                 ':price' => $book['price']
             ]);
 
-            $updated = $stmt->rowCount() > 0;
             $this->con->commit();
-            return $updated;
+            return true;
         } catch (Throwable $exception) {
             if ($this->con->inTransaction()) {
                 $this->con->rollBack();

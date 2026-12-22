@@ -21,3 +21,7 @@ Desktop.ini
 /livraria-mvc-php-main/Projeto Bd.rar
 /livraria-mvc-php-main/assets/pdfs/
 /private_uploads/
+
+# Local-only demo database and private uploads
+.local-data/
+private_uploads/

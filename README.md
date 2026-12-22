@@ -1,33 +1,47 @@
 # Livraria Universal
 
-Sistema web de livraria desenvolvido em **PHP e MySQL**, com páginas para navegação pelo catálogo, gerenciamento de usuários e operações relacionadas aos livros.
+Projeto de portfólio de uma livraria virtual desenvolvido em **PHP**, com arquitetura MVC, PDO, HTML, CSS e JavaScript.
 
-A aplicação principal está na pasta [`livraria-mvc-php-main/`](livraria-mvc-php-main/). Nela estão o código PHP, os diretórios de organização da aplicação, os recursos da interface e o script SQL para preparar o banco de dados.
+A aplicação principal está em [livraria-mvc-php-main/](livraria-mvc-php-main/).
 
-## O que o projeto reúne
+## Funcionalidades
 
-- Catálogo de livros com informações como título, descrição e preço.
-- Cadastro e login de usuários.
-- Relacionamento entre livros e autores.
-- Registro de compras associado a usuários.
-- Páginas e recursos destinados à administração.
-- Persistência de dados em MySQL por meio de PDO.
+- Catálogo de livros e autores.
+- Cadastro, login e sessão de usuários.
+- Carrinho e compras demonstrativas.
+- Área administrativa para gerenciamento.
+- Persistência local com SQLite.
+- Compatibilidade opcional com MySQL.
 
-## Tecnologias identificadas
+## Executar localmente
 
-- **PHP** — lógica da aplicação no servidor.
-- **MySQL** — banco de dados relacional.
-- **PDO** — acesso ao banco de dados.
-- **HTML, CSS e JavaScript** — estrutura, apresentação e interações da interface.
-- **Tailwind CSS** — estilização da aplicação.
+O modo padrão usa **SQLite**, sem precisar instalar ou configurar um servidor MySQL. É necessário PHP 8.2+ com as extensões `pdo_sqlite` e `fileinfo`.
 
-## Documentação e execução
+No Windows, com PHP instalado, entre na pasta `livraria-mvc-php-main` e execute:
 
-A documentação detalhada, com estrutura de diretórios, requisitos, preparação do banco e passos para executar localmente, está disponível em:
+```powershell
+php .\\scripts\\setup_demo.php
+php -S localhost:8000 -t .
+```
 
-**[Abrir o guia de instalação e documentação](livraria-mvc-php-main/README.md)**
+Depois, abra [http://localhost:8000](http://localhost:8000).
 
-> Este repositório é apresentado como projeto de estudo. Antes de utilizar em produção, revise autenticação, armazenamento de senhas, sessões, permissões administrativas, uploads e credenciais do banco.
+Também existe o inicializador `iniciar-livraria.bat`, que prepara o banco e inicia o servidor local. O guia completo está em [livraria-mvc-php-main/README.md](livraria-mvc-php-main/README.md).
+
+## Banco de dados e custos
+
+- O SQLite é salvo localmente em `.local-data/livraria-demo.sqlite`, fora da pasta pública e ignorado pelo Git.
+- Os registros de demonstração são fictícios.
+- Não há hospedagem, serviço externo obrigatório, gateway de pagamento ou cobrança real.
+- MySQL continua disponível como alternativa opcional, por configuração manual.
+
+## Segurança
+
+O projeto inclui verificações automatizadas de sintaxe, integração e segurança. As credenciais de demonstração são públicas e devem ser usadas somente em ambiente local; não exponha a aplicação na internet com essas contas.
+
+## Tecnologias
+
+PHP 8.2+, PDO, SQLite (padrão), MySQL (opcional), HTML, CSS, JavaScript e Tailwind CSS.
 
 ## Autor
 

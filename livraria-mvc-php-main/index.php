@@ -50,7 +50,7 @@ require_once __DIR__ . '/csrf.php';
       <div class="relative container mx-auto px-4 py-20">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div class="text-white">
-            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight">
               Descubra o mundo da
               <span class="text-yellow-300">leitura</span>
             </h1>
@@ -144,42 +144,42 @@ require_once __DIR__ . '/csrf.php';
               <i class="fas fa-book text-blue-600 text-2xl"></i>
             </div>
             <h3 class="font-semibold text-gray-800">Ficção</h3>
-            <p class="text-sm text-gray-500 mt-1">1,200+ livros</p>
+            <p class="text-sm text-gray-500 mt-1">8 livros</p>
           </div>
           <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer group">
             <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-colors">
               <i class="fas fa-graduation-cap text-green-600 text-2xl"></i>
             </div>
             <h3 class="font-semibold text-gray-800">Educação</h3>
-            <p class="text-sm text-gray-500 mt-1">800+ livros</p>
+            <p class="text-sm text-gray-500 mt-1">3 livros</p>
           </div>
           <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer group">
             <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors">
               <i class="fas fa-heart text-purple-600 text-2xl"></i>
             </div>
             <h3 class="font-semibold text-gray-800">Romance</h3>
-            <p class="text-sm text-gray-500 mt-1">950+ livros</p>
+            <p class="text-sm text-gray-500 mt-1">5 livros</p>
           </div>
           <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer group">
             <div class="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 group-hover:bg-red-200 transition-colors">
               <i class="fas fa-rocket text-red-600 text-2xl"></i>
             </div>
             <h3 class="font-semibold text-gray-800">Tecnologia</h3>
-            <p class="text-sm text-gray-500 mt-1">600+ livros</p>
+            <p class="text-sm text-gray-500 mt-1">4 livros</p>
           </div>
           <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer group">
             <div class="bg-yellow-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 group-hover:bg-yellow-200 transition-colors">
               <i class="fas fa-child text-yellow-600 text-2xl"></i>
             </div>
-            <h3 class="font-semibold text-gray-800">Infantil</h3>
-            <p class="text-sm text-gray-500 mt-1">400+ livros</p>
+            <h3 class="font-semibold text-gray-800">Autores</h3>
+            <p class="text-sm text-gray-500 mt-1">18 autores</p>
           </div>
           <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer group">
             <div class="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 group-hover:bg-indigo-200 transition-colors">
               <i class="fas fa-chart-line text-indigo-600 text-2xl"></i>
             </div>
-            <h3 class="font-semibold text-gray-800">Negócios</h3>
-            <p class="text-sm text-gray-500 mt-1">350+ livros</p>
+            <h3 class="font-semibold text-gray-800">Demonstração</h3>
+            <p class="text-sm text-gray-500 mt-1">Dados fictícios</p>
           </div>
         </div>
       </div>

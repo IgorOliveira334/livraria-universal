@@ -1,0 +1,5 @@
+# Bloqueia acesso HTTP direto aos PDFs antigos. Migre os arquivos com scripts/migrate_private_pdfs.php.
+Require all denied
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>

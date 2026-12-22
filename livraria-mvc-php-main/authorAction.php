@@ -32,7 +32,8 @@ $positiveId = static function ($value) {
 try {
     if (isset($_POST['create'])) {
         $name = trim((string) ($_POST['name'] ?? ''));
-        if ($name === '' || mb_strlen($name) > 255) {
+        $nameLength = preg_match_all('/./us', $name);
+        if ($name === '' || $nameLength === false || $nameLength > 255) {
             throw new InvalidArgumentException('Informe um nome de autor válido.');
         }
         $authorController->addAuthor($name);

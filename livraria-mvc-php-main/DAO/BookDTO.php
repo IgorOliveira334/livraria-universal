@@ -14,35 +14,80 @@ class BookDTO
         if (!$upload || !isset($upload['error']) || $upload['error'] === UPLOAD_ERR_NO_FILE) {
             return null;
         }
-        if ($upload['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($upload['tmp_name'])) {
+
+        if (!isset($upload['tmp_name'], $upload['name'], $upload['size'])
+            || $upload['error'] !== UPLOAD_ERR_OK
+            || !is_uploaded_file($upload['tmp_name'])
+            || !is_int($upload['size']) && !ctype_digit((string) $upload['size'])) {
             throw new RuntimeException('Falha no envio do arquivo.');
         }
 
         $limits = [
-            'image' => ['dir' => __DIR__ . '/../assets/images/', 'max' => 2 * 1024 * 1024, 'ext' => ['jpg', 'jpeg', 'png', 'gif']],
-            'pdf' => ['dir' => __DIR__ . '/../assets/pdfs/', 'max' => 20 * 1024 * 1024, 'ext' => ['pdf']],
+            'image' => [
+                'dir' => __DIR__ . '/../assets/images/',
+                'max' => 2 * 1024 * 1024,
+                'types' => [
+                    'jpg' => 'image/jpeg',
+                    'jpeg' => 'image/jpeg',
+                    'png' => 'image/png',
+                    'gif' => 'image/gif',
+                ],
+            ],
+            // PDFs are stored outside the public document root.
+            'pdf' => [
+                'dir' => dirname(__DIR__, 2) . '/private_uploads/pdfs/',
+                'max' => 20 * 1024 * 1024,
+                'types' => ['pdf' => 'application/pdf'],
+            ],
         ];
+
+        if (!isset($limits[$kind])) {
+            throw new InvalidArgumentException('Tipo de arquivo não permitido.');
+        }
+
         $config = $limits[$kind];
-        $extension = strtolower(pathinfo(basename($upload['name']), PATHINFO_EXTENSION));
-        if (!in_array($extension, $config['ext'], true) || $upload['size'] > $config['max']) {
+        $extension = strtolower(pathinfo(basename((string) $upload['name']), PATHINFO_EXTENSION));
+        $size = (int) $upload['size'];
+
+        if (!isset($config['types'][$extension]) || $size < 1 || $size > $config['max']) {
             throw new RuntimeException('Arquivo inválido ou acima do tamanho permitido.');
         }
-        if ($kind === 'image' && @getimagesize($upload['tmp_name']) === false) {
-            throw new RuntimeException('O arquivo enviado não é uma imagem válida.');
+
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $detectedMime = $finfo->file($upload['tmp_name']);
+
+        if ($detectedMime !== $config['types'][$extension]) {
+            throw new RuntimeException('O conteúdo do arquivo não corresponde ao formato permitido.');
         }
-        if ($kind === 'pdf') {
+
+        if ($kind === 'image') {
+            $imageInfo = @getimagesize($upload['tmp_name']);
+            if ($imageInfo === false || ($imageInfo['mime'] ?? '') !== $config['types'][$extension]) {
+                throw new RuntimeException('O arquivo enviado não é uma imagem válida.');
+            }
+        } else {
             $handle = fopen($upload['tmp_name'], 'rb');
             $signature = $handle ? fread($handle, 5) : '';
-            if ($handle) fclose($handle);
+            if ($handle) {
+                fclose($handle);
+            }
             if ($signature !== '%PDF-') {
                 throw new RuntimeException('O arquivo enviado não é um PDF válido.');
             }
         }
-        if (!is_dir($config['dir'])) mkdir($config['dir'], 0755, true);
-        $filename = uniqid($kind . '_', true) . '.' . $extension;
+
+        if (!is_dir($config['dir']) && !mkdir($config['dir'], 0750, true) && !is_dir($config['dir'])) {
+            throw new RuntimeException('Não foi possível preparar o armazenamento de arquivos.');
+        }
+        if (!is_writable($config['dir'])) {
+            throw new RuntimeException('O armazenamento de arquivos não está disponível.');
+        }
+
+        $filename = $kind . '_' . bin2hex(random_bytes(16)) . '.' . $extension;
         if (!move_uploaded_file($upload['tmp_name'], $config['dir'] . $filename)) {
             throw new RuntimeException('Não foi possível salvar o arquivo enviado.');
         }
+
         return $filename;
     }
 

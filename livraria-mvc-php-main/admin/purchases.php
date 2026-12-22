@@ -128,6 +128,11 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
 
     <!-- Content Area -->
     <div class="p-6">
+      <?php if (!empty($_GET['error'])): ?>
+        <div role="alert" class="mb-4 rounded-lg bg-red-50 p-4 text-red-700"><?php echo htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8'); ?></div>
+      <?php elseif (!empty($_GET['success'])): ?>
+        <div role="status" class="mb-4 rounded-lg bg-green-50 p-4 text-green-700"><?php echo htmlspecialchars($_GET['success'], ENT_QUOTES, 'UTF-8'); ?></div>
+      <?php endif; ?>
       <!-- Statistics Cards -->
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">

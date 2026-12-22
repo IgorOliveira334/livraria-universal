@@ -1,21 +1,19 @@
-# Security Policy
+# Política de Segurança
 
-## Supported Versions
+## Versões
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Apenas a versão mais recente da branch `main` recebe correções neste repositório. Não há garantia de atualizações para cópias antigas ou forks.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reportar uma vulnerabilidade
 
-## Reporting a Vulnerability
+Não publique detalhes de vulnerabilidades em issues públicas.
 
-Use this section to tell people how to report a vulnerability.
+Se o recurso de **Private vulnerability reporting** estiver habilitado na aba **Security** do GitHub, use-o para enviar o relato diretamente aos mantenedores. Caso não esteja disponível, entre em contato com o mantenedor por um canal privado indicado no perfil público do repositório.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Inclua, quando possível:
+- descrição do problema e impacto;
+- passos para reproduzir em ambiente de teste;
+- versão/commit afetado;
+- evidências sem dados pessoais, credenciais ou informações de clientes.
+
+Não inclua senhas, tokens, dados reais de usuários ou arquivos privados no relato.

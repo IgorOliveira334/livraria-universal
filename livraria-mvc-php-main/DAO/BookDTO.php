@@ -18,7 +18,7 @@ class BookDTO
         if (!isset($upload['tmp_name'], $upload['name'], $upload['size'])
             || $upload['error'] !== UPLOAD_ERR_OK
             || !is_uploaded_file($upload['tmp_name'])
-            || !is_int($upload['size']) && !ctype_digit((string) $upload['size'])) {
+            || !is_int($upload['size'])) {
             throw new RuntimeException('Falha no envio do arquivo.');
         }
 

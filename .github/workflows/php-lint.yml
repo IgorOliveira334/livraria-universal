@@ -1,4 +1,4 @@
-name: PHP syntax check
+name: PHP syntax and integration tests
 
 on:
   push:
@@ -9,9 +9,28 @@ permissions:
   contents: read
 
 jobs:
-  php-lint:
-    name: PHP syntax validation
+  php-tests:
+    name: PHP syntax and MySQL integration tests
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: bookstore
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      LIVRARIA_DB_HOST: 127.0.0.1
+      LIVRARIA_DB_PORT: 3306
+      LIVRARIA_DB_NAME: bookstore
+      LIVRARIA_DB_USER: root
+      LIVRARIA_DB_PASSWORD: root
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -19,7 +38,12 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.2"
+          extensions: pdo_mysql
       - name: Validate PHP syntax
         run: |
           find livraria-mvc-php-main -type f -name '*.php' -print0 |
             xargs -0 -r -n1 php -l
+      - name: Prepare test database
+        run: mysql -h127.0.0.1 -uroot -proot < livraria-mvc-php-main/database_setup.sql
+      - name: Run MySQL integration tests
+        run: php livraria-mvc-php-main/tests/integration.php

@@ -47,7 +47,8 @@ try {
         $rating = filter_var($_POST['rating'] ?? 5, FILTER_VALIDATE_FLOAT);
         $allowedCategories = ['Ficção', 'Educação', 'Romance', 'Tecnologia'];
 
-        if ($title === '' || mb_strlen($title) > 255
+        $titleLength = preg_match_all('/./us', $title);
+        if ($title === '' || $titleLength === false || $titleLength > 255
             || !is_scalar($price) || !is_numeric($price)
             || !is_finite((float) $price) || (float) $price < 0
             || !in_array($category, $allowedCategories, true)

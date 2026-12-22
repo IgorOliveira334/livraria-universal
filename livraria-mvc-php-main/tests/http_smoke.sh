@@ -145,7 +145,24 @@ code="$(curl -sS -o "$BODY" -D "$HEADERS" -w '%{http_code}' -b "$ADMIN_JAR" \
 
 BOOK_ROW="$(mysql -h"$LIVRARIA_DB_HOST" -P"$LIVRARIA_DB_PORT" -u"$LIVRARIA_DB_USER" -p"$LIVRARIA_DB_PASSWORD" "$LIVRARIA_DB_NAME" -Nse "SELECT id, file, image FROM books WHERE title='$TEST_BOOK_TITLE' ORDER BY id DESC LIMIT 1")"
 [[ -n "$BOOK_ROW" ]] || { echo "Uploaded test book was not persisted"; exit 1; }
-IFS=\t' read -r TEST_BOOK_ID STORED_PDF STORED_IMAGE <<< "$BOOK_ROW"
+IFS=
+[[ -f "$PWD/private_uploads/pdfs/$STORED_PDF" ]] || { echo "Uploaded PDF was not stored privately"; exit 1; }
+[[ -f "$APP_DIR/assets/images/$STORED_IMAGE" ]] || { echo "Uploaded cover image was not stored"; exit 1; }
+[[ ! -e "$APP_DIR/assets/pdfs/$STORED_PDF" ]] || { echo "PDF was stored in the public directory"; exit 1; }
+
+code="$(curl -sS -o "$BODY" -D "$HEADERS" -w '%{http_code}' -b "$ADMIN_JAR" \
+  -F "csrf_token=$admin_csrf" -F "create=1" -F "title=CI Invalid PDF $RANDOM" \
+  -F "description=Must be rejected" -F "price=1.00" -F "isbn=" \
+  -F "category=Tecnologia" -F "rating=5" -F "pdf=@$INVALID_UPLOAD;type=application/pdf" \
+  "$BASE_URL/bookAction.php")"
+[[ "$code" == "302" ]] || { echo "Invalid PDF handling returned HTTP $code"; cat "$BODY"; exit 1; }
+
+mysql -h"$LIVRARIA_DB_HOST" -P"$LIVRARIA_DB_PORT" -u"$LIVRARIA_DB_USER" -p"$LIVRARIA_DB_PASSWORD" "$LIVRARIA_DB_NAME" \
+  -e "DELETE FROM books WHERE id = $TEST_BOOK_ID;"
+rm -f "$PWD/private_uploads/pdfs/$STORED_PDF" "$APP_DIR/assets/images/$STORED_IMAGE" "$PDF_UPLOAD" "$IMAGE_UPLOAD" "$INVALID_UPLOAD"
+
+echo "HTTP end-to-end tests passed: public pages, CSRF, registration, login, permissions, purchases, protected PDF delivery, admin CRUD and upload validation."
+\t' read -r TEST_BOOK_ID STORED_PDF STORED_IMAGE <<< "$BOOK_ROW"
 [[ -f "$PWD/private_uploads/pdfs/$STORED_PDF" ]] || { echo "Uploaded PDF was not stored privately"; exit 1; }
 [[ -f "$APP_DIR/assets/images/$STORED_IMAGE" ]] || { echo "Uploaded cover image was not stored"; exit 1; }
 [[ ! -e "$APP_DIR/assets/pdfs/$STORED_PDF" ]] || { echo "PDF was stored in the public directory"; exit 1; }

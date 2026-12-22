@@ -55,7 +55,7 @@ require_once __DIR__ . '/csrf.php';
               <span class="text-yellow-300">leitura</span>
             </h1>
             <p class="text-xl md:text-2xl mb-8 opacity-90">
-              Milhares de livros esperando por você. Encontre sua próxima aventura literária.
+              Explore o catálogo demonstrativo e descubra os recursos deste projeto de portfólio.
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
               <a href="./catalogo.php" class="bg-white text-primary px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg text-center">
@@ -73,23 +73,23 @@ require_once __DIR__ . '/csrf.php';
               <div class="grid grid-cols-2 gap-4">
                 <div class="bg-white/20 rounded-xl p-4 text-center">
                   <i class="fas fa-book text-3xl mb-2"></i>
-                  <div class="text-2xl font-bold">10,000+</div>
+                  <div class="text-2xl font-bold">20+</div>
                   <div class="text-sm opacity-80">Livros</div>
                 </div>
                 <div class="bg-white/20 rounded-xl p-4 text-center">
                   <i class="fas fa-users text-3xl mb-2"></i>
-                  <div class="text-2xl font-bold">50,000+</div>
-                  <div class="text-sm opacity-80">Leitores</div>
+                  <div class="text-2xl font-bold">2</div>
+                  <div class="text-sm opacity-80">Perfis de demonstração</div>
                 </div>
                 <div class="bg-white/20 rounded-xl p-4 text-center">
                   <i class="fas fa-star text-3xl mb-2"></i>
-                  <div class="text-2xl font-bold">4.9</div>
-                  <div class="text-sm opacity-80">Avaliação</div>
+                  <div class="text-2xl font-bold">SQLite</div>
+                  <div class="text-sm opacity-80">Banco local</div>
                 </div>
                 <div class="bg-white/20 rounded-xl p-4 text-center">
                   <i class="fas fa-truck text-3xl mb-2"></i>
-                  <div class="text-2xl font-bold">24h</div>
-                  <div class="text-sm opacity-80">Entrega</div>
+                  <div class="text-2xl font-bold">Local</div>
+                  <div class="text-sm opacity-80">Execução</div>
                 </div>
               </div>
             </div>
@@ -103,29 +103,29 @@ require_once __DIR__ . '/csrf.php';
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Por que escolher a Livraria Universal?</h2>
-          <p class="text-xl text-gray-600">Oferecemos a melhor experiência de compra de livros online</p>
+          <p class="text-xl text-gray-600">Explore as funcionalidades disponíveis nesta demonstração local.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div class="text-center group">
             <div class="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-colors duration-300">
               <i class="fas fa-shipping-fast text-primary text-3xl"></i>
             </div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">Entrega Rápida</h3>
-            <p class="text-gray-600">Receba seus livros em até 24 horas com frete grátis para todo o Brasil</p>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">Catálogo demonstrativo</h3>
+            <p class="text-gray-600">Consulte livros e autores fictícios cadastrados para demonstrar o funcionamento do catálogo.</p>
           </div>
           <div class="text-center group">
             <div class="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-colors duration-300">
               <i class="fas fa-shield-alt text-primary text-3xl"></i>
             </div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">Compra Segura</h3>
-            <p class="text-gray-600">Seus dados protegidos com criptografia SSL e garantia de satisfação</p>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">Ambiente de demonstração</h3>
+            <p class="text-gray-600">As compras são simuladas. Não há pagamento, cobrança ou processamento financeiro.</p>
           </div>
           <div class="text-center group">
             <div class="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-colors duration-300">
               <i class="fas fa-headset text-primary text-3xl"></i>
             </div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">Suporte 24/7</h3>
-            <p class="text-gray-600">Atendimento especializado sempre disponível para ajudar você</p>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">Projeto de portfólio</h3>
+            <p class="text-gray-600">Aplicação desenvolvida para estudo de PHP, PDO, SQLite e desenvolvimento web.</p>
           </div>
         </div>
       </div>
@@ -225,15 +225,9 @@ require_once __DIR__ . '/csrf.php';
     <div class="bg-gradient-to-r from-primary to-primary-hover py-16">
       <div class="container mx-auto px-4 text-center">
         <div class="max-w-2xl mx-auto">
-          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Receba nossas novidades</h2>
-          <p class="text-xl text-white opacity-90 mb-8">Fique por dentro dos lançamentos e promoções exclusivas</p>
-          <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input type="email" placeholder="Seu melhor e-mail" class="flex-1 px-6 py-4 rounded-xl border-none outline-none text-gray-800">
-            <button class="bg-white text-primary px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors duration-300">
-              <i class="fas fa-paper-plane mr-2"></i>
-              Inscrever
-            </button>
-          </div>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Newsletter demonstrativa</h2>
+          <p class="text-xl text-white opacity-90 mb-8">Esta área é apenas ilustrativa e não envia mensagens nem cadastra e-mails.</p>
+          <p class="text-white opacity-90 mb-8">Área visual ilustrativa. Nenhum e-mail é coletado ou enviado.</p>
         </div>
       </div>
     </div>

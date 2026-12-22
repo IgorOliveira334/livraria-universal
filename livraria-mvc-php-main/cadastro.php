@@ -108,6 +108,7 @@ require_once __DIR__ . '/csrf.php';
                 type="password" 
                 id="senha" 
                 name="password" 
+                minlength="8"
                 placeholder="Sua senha" 
                 required
                 class="w-full px-4 py-3 rounded-xl border border-gray-300 shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 hover:border-primary/50"

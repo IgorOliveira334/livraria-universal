@@ -1,5 +1,10 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+if (!function_exists('csrf_token')) {
+    require_once __DIR__ . '/../csrf.php';
+}
 if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
   header("Location: ../index.php");
   exit;
@@ -96,10 +101,13 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
           <i class="fas fa-external-link-alt mr-3"></i>
           Ver Site
         </a>
-        <a href="../logout.php" class="flex items-center px-4 py-3 text-gray-600 hover:bg-red-500 hover:text-white rounded-lg transition-colors duration-300">
-          <i class="fas fa-sign-out-alt mr-3"></i>
-          Logout
-        </a>
+        <form action="../logout.php" method="POST">
+          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+          <button type="submit" class="w-full text-left flex items-center px-4 py-3 text-gray-600 hover:bg-red-500 hover:text-white rounded-lg transition-colors duration-300">
+            <i class="fas fa-sign-out-alt mr-3"></i>
+            Logout
+          </button>
+        </form>
       </div>
     </nav>
   </div>

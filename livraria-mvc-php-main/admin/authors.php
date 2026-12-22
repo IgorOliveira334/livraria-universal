@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../csrf.php';
 if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
   header("Location: ../index.php");
   exit;
@@ -167,6 +168,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
                             <i class="fas fa-edit mr-1"></i>Editar
                           </button>
                           <form action="../authorAction.php" method="POST" class="inline">
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                             <input type="hidden" name="id" value="' . $author['id'] . '">
                             <button type="submit" name="delete" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors duration-300" onclick="return confirm(\'Tem certeza que deseja deletar este autor?\')">
                               <i class="fas fa-trash mr-1"></i>Deletar
@@ -191,6 +193,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
         </div>
         
         <form action="../authorAction.php" method="POST" class="p-6">
+          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Name -->
             <div class="md:col-span-2">
@@ -270,6 +273,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
           <div class="mt-8">
             <h3 class="text-lg font-semibold text-gray-800 mb-4">Criar Nova Relação</h3>
             <form action="../authorAction.php" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
               <div>
                 <label for="id_author" class="block text-sm font-medium text-gray-700 mb-2">
                   <i class="fas fa-user mr-2 text-primary"></i>ID do Autor

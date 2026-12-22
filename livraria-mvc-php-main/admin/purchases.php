@@ -353,7 +353,7 @@ if (!isset($_SESSION['email']) || $_SESSION['admin'] != 1) {
       document.getElementById('id_user').value = targetRow.dataset.userId || '';
       document.getElementById('id_book').value = targetRow.dataset.bookId || '';
       const localizedPrice = cells[3].textContent.replace('R$ ', '').trim();
-      document.getElementById('price').value = localizedPrice.replace(/\\./g, '').replace(',', '.');
+      document.getElementById('price').value = localizedPrice.replace(/\./g, '').replace(',', '.');
 
       // Update form title and buttons
       document.getElementById('formTitle').textContent = 'Editar Compra';

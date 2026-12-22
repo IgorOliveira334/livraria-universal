@@ -39,10 +39,18 @@ jobs:
         with:
           php-version: "8.2"
           extensions: pdo_mysql
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Validate PHP syntax
         run: |
           find livraria-mvc-php-main -type f -name '*.php' -print0 |
             xargs -0 -r -n1 php -l
+      - name: Validate JavaScript syntax
+        run: |
+          find livraria-mvc-php-main -type f -name '*.js' -not -path '*/dist/*' -print0 |
+            xargs -0 -r -n1 node --check
       - name: Prepare test database
         run: mysql -h127.0.0.1 -uroot -proot < livraria-mvc-php-main/database_setup.sql
       - name: Run MySQL integration tests

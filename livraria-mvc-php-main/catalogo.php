@@ -47,10 +47,10 @@ require_once __DIR__ . '/csrf.php';
     <!-- Page Header -->
     <div class="bg-gradient-to-r from-primary to-primary-hover text-white py-8">
       <div class="container mx-auto px-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-3xl md:text-4xl font-bold mb-2">Catálogo de Livros</h1>
-            <p class="text-lg opacity-90">Explore os livros fictícios deste projeto de demonstração.</p>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <h1 class="text-2xl md:text-4xl font-bold mb-2">Catálogo de Livros</h1>
+            <p class="text-base md:text-lg opacity-90">Explore os livros fictícios deste projeto de demonstração.</p>
           </div>
           <div class="hidden md:flex items-center space-x-4">
             <div class="bg-white/20 rounded-lg px-4 py-2">
@@ -182,14 +182,14 @@ require_once __DIR__ . '/csrf.php';
         <div class="lg:w-3/4">
           <!-- Header da Lista -->
           <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
-            <div class="flex items-center justify-between">
-              <div>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div class="min-w-0">
                 <?php if (isset($_GET['search'])): ?>
                   <h2 class="text-xl font-semibold text-gray-800">Resultados para: "<?php echo htmlspecialchars($_GET['search']); ?>"</h2>
                   <p class="text-gray-600 text-sm">Encontramos os seguintes livros</p>
                 <?php else: ?>
                   <h2 class="text-xl font-semibold text-gray-800">Nossos Livros</h2>
-                  <p class="text-gray-600 text-sm">Explore nossa coleção completa</p>
+                  <p class="text-gray-600 text-sm">Explore os livros de demonstração disponíveis</p>
                 <?php endif; ?>
               </div>
               <div class="flex flex-wrap items-center gap-2 sm:gap-4">

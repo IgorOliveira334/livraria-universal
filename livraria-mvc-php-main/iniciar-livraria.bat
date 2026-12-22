@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+set "LIVRARIA_DB_DRIVER=sqlite"
 
 set "PHP_EXE=php"
 where php >nul 2>nul

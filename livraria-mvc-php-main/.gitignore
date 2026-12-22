@@ -8,4 +8,5 @@ Thumbs.db
 .idea/
 Projeto Bd.rar
 assets/pdfs/
-assets/pdfs/
+.local-data/
+private_uploads/

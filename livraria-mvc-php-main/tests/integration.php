@@ -63,7 +63,7 @@ try {
         'SELECT price FROM purchases WHERE id_user = :user AND id_book = :book'
     );
     $priceQuery->execute([':user' => $userId, ':book' => $bookIds[0]]);
-    expect((string) $priceQuery->fetchColumn() === '10.50', 'compra comum deve gravar o preço do catálogo');
+    expect(abs((float) $priceQuery->fetchColumn() - 10.50) < 0.001, 'compra comum deve gravar o preço do catálogo');
 
     expect(
         $purchaseDTO->createPurchase($userId, $bookIds[1], 0.01) === true,
@@ -82,7 +82,7 @@ try {
         'SELECT price FROM purchases WHERE id_user = :user AND id_book = :book'
     );
     $adminPriceQuery->execute([':user' => $userId, ':book' => $bookIds[1]]);
-    expect((string) $adminPriceQuery->fetchColumn() === '20.75', 'painel deve usar o preço do catálogo');
+    expect(abs((float) $adminPriceQuery->fetchColumn() - 20.75) < 0.001, 'painel deve usar o preço do catálogo');
 
     $purchaseIdQuery = $con->prepare(
         'SELECT id FROM purchases WHERE id_user = :user AND id_book = :book'

@@ -116,7 +116,7 @@ class BookDTO
     {
         $sql = "SELECT 
                     books.*,
-                    COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') AS author
+                    COALESCE(GROUP_CONCAT(authors.name), 'Autor desconhecido') AS author
                 FROM 
                     books
                 LEFT JOIN 
@@ -147,7 +147,7 @@ class BookDTO
     {
         $sql = "SELECT 
                     books.*,
-                    COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') as author
+                    COALESCE(GROUP_CONCAT(authors.name), 'Autor desconhecido') as author
                 FROM 
                     books
                 LEFT JOIN 
@@ -165,7 +165,7 @@ class BookDTO
     {
         $sql = "SELECT 
                     books.*,
-                    COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') as author
+                    COALESCE(GROUP_CONCAT(authors.name), 'Autor desconhecido') as author
                 FROM 
                     books
                 LEFT JOIN 
@@ -186,7 +186,7 @@ class BookDTO
     {
         $sql = "SELECT 
                     books.*,
-                    COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') AS author
+                    COALESCE(GROUP_CONCAT(authors.name), 'Autor desconhecido') AS author
                 FROM 
                     purchases
                 INNER JOIN 
@@ -212,7 +212,7 @@ class BookDTO
     {
         $sql = "SELECT 
                     books.*,
-                    COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') AS author
+                    COALESCE(GROUP_CONCAT(authors.name), 'Autor desconhecido') AS author
                 FROM 
                     purchases
                 INNER JOIN 
@@ -271,7 +271,7 @@ class BookDTO
     {
         $sql = "SELECT 
                     books.*,
-                    COALESCE(GROUP_CONCAT(authors.name SEPARATOR ', '), 'Autor desconhecido') as author
+                    COALESCE(GROUP_CONCAT(authors.name), 'Autor desconhecido') as author
                 FROM books
                 LEFT JOIN book_author ON book_author.id_book = books.id
                 LEFT JOIN authors ON book_author.id_author = authors.id
@@ -291,7 +291,7 @@ class BookDTO
         $stmt->bindParam(':id', $id);
         $stmt->bindParam(':id_user', $id_user);
         $stmt->execute();
-        return $stmt->rowCount() > 0;
+        return $stmt->fetch(PDO::FETCH_ASSOC) !== false;
     }
 
     public function getAllPurchasedBooks()

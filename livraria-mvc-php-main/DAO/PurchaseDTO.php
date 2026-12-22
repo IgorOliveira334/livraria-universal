@@ -43,44 +43,97 @@ class PurchaseDTO {
     }
 
     public function createPurchase($id_user, $id_book, $price = null, $status = 'completed') {
-        $bookQuery = $this->con->prepare(
-            "SELECT price FROM books WHERE id = :id_book AND is_active = 1 LIMIT 1"
-        );
-        $bookQuery->execute([':id_book' => $id_book]);
-        $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+        $this->con->beginTransaction();
 
-        if (!$book) {
-            return false;
+        try {
+            $bookQuery = $this->con->prepare(
+                "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
+            );
+            $bookQuery->execute([':id_book' => $id_book]);
+            $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+
+            if (!$book) {
+                $this->con->commit();
+                return false;
+            }
+
+            $duplicateQuery = $this->con->prepare(
+                "SELECT id FROM purchases WHERE id_user = :id_user AND id_book = :id_book LIMIT 1"
+            );
+            $duplicateQuery->execute([':id_user' => $id_user, ':id_book' => $id_book]);
+
+            if ($duplicateQuery->fetch(PDO::FETCH_ASSOC)) {
+                $this->con->commit();
+                return false;
+            }
+
+            $sql = "INSERT INTO purchases (id_user, id_book, price, date) VALUES (:id_user, :id_book, :price, NOW())";
+            $stmt = $this->con->prepare($sql);
+            $stmt->execute([
+                ':id_user' => $id_user,
+                ':id_book' => $id_book,
+                ':price' => $book['price']
+            ]);
+
+            $this->con->commit();
+            return true;
+        } catch (Throwable $exception) {
+            if ($this->con->inTransaction()) {
+                $this->con->rollBack();
+            }
+            throw $exception;
         }
-
-        $sql = "INSERT INTO purchases (id_user, id_book, price, date) VALUES (:id_user, :id_book, :price, NOW())";
-        $stmt = $this->con->prepare($sql);
-        return $stmt->execute([
-            ':id_user' => $id_user,
-            ':id_book' => $id_book,
-            ':price' => $book['price']
-        ]);
     }
 
     public function updatePurchase($id, $id_user, $id_book, $price = null, $status = 'completed') {
-        $bookQuery = $this->con->prepare(
-            "SELECT price FROM books WHERE id = :id_book AND is_active = 1 LIMIT 1"
-        );
-        $bookQuery->execute([':id_book' => $id_book]);
-        $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+        $this->con->beginTransaction();
 
-        if (!$book) {
-            return false;
+        try {
+            $bookQuery = $this->con->prepare(
+                "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
+            );
+            $bookQuery->execute([':id_book' => $id_book]);
+            $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+
+            if (!$book) {
+                $this->con->commit();
+                return false;
+            }
+
+            $duplicateQuery = $this->con->prepare(
+                "SELECT id FROM purchases
+                 WHERE id_user = :id_user AND id_book = :id_book AND id <> :id
+                 LIMIT 1"
+            );
+            $duplicateQuery->execute([
+                ':id_user' => $id_user,
+                ':id_book' => $id_book,
+                ':id' => $id
+            ]);
+
+            if ($duplicateQuery->fetch(PDO::FETCH_ASSOC)) {
+                $this->con->commit();
+                return false;
+            }
+
+            $sql = "UPDATE purchases SET id_user = :id_user, id_book = :id_book, price = :price WHERE id = :id";
+            $stmt = $this->con->prepare($sql);
+            $stmt->execute([
+                ':id' => $id,
+                ':id_user' => $id_user,
+                ':id_book' => $id_book,
+                ':price' => $book['price']
+            ]);
+
+            $updated = $stmt->rowCount() > 0;
+            $this->con->commit();
+            return $updated;
+        } catch (Throwable $exception) {
+            if ($this->con->inTransaction()) {
+                $this->con->rollBack();
+            }
+            throw $exception;
         }
-
-        $sql = "UPDATE purchases SET id_user = :id_user, id_book = :id_book, price = :price WHERE id = :id";
-        $stmt = $this->con->prepare($sql);
-        return $stmt->execute([
-            ':id' => $id,
-            ':id_user' => $id_user,
-            ':id_book' => $id_book,
-            ':price' => $book['price']
-        ]);
     }
 
     public function deletePurchase($id) {

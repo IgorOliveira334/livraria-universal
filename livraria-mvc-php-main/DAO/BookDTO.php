@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/PrivateStorage.php';
+
 class BookDTO
 {
     private $con;
@@ -35,7 +37,7 @@ class BookDTO
             ],
             // PDFs are stored outside the public document root.
             'pdf' => [
-                'dir' => dirname(__DIR__, 2) . '/private_uploads/pdfs/',
+                'dir' => private_pdf_storage_directory(),
                 'max' => 20 * 1024 * 1024,
                 'types' => ['pdf' => 'application/pdf'],
             ],

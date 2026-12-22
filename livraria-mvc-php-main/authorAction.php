@@ -4,6 +4,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+require_once __DIR__ . '/csrf.php';
+csrf_validate();
+
 if (!isset($_SESSION['email']) || (int) ($_SESSION['admin'] ?? 0) !== 1) {
     http_response_code(403);
     exit('Acesso não autorizado.');

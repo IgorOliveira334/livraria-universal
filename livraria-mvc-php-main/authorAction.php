@@ -40,7 +40,8 @@ try {
     } elseif (isset($_POST['edit'])) {
         $id = $positiveId($_POST['id'] ?? null);
         $name = trim((string) ($_POST['name'] ?? ''));
-        if (!$id || $name === '' || mb_strlen($name) > 255) {
+        $nameLength = preg_match_all('/./us', $name);
+        if (!$id || $name === '' || $nameLength === false || $nameLength > 255) {
             throw new InvalidArgumentException('Informe dados válidos para o autor.');
         }
         $authorController->updateAuthor($id, $name);

@@ -24,7 +24,7 @@ require_once __DIR__ . '/Controller/UserController.php';
 $userDTO = new UserDTO($con);
 $userController = new UserController(new UserModel($userDTO));
 
-if ($isAdmin) {
+if ($isAdmin && (isset($_POST['delete']) || isset($_POST['create']) || isset($_POST['edit']))) {
     require_once __DIR__ . '/DAO/PurchaseDTO.php';
     require_once __DIR__ . '/Model/PurchaseModel.php';
     require_once __DIR__ . '/Controller/PurchaseController.php';

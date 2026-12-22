@@ -22,9 +22,12 @@ $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
 $password = $_POST['password'] ?? '';
 $secret = trim((string) ($_POST['secret'] ?? ''));
 
-if ($name === '' || mb_strlen($name) > 255 || !$email
+$nameLength = preg_match_all('/./us', $name);
+$secretLength = preg_match_all('/./us', $secret);
+
+if ($name === '' || $nameLength === false || $nameLength > 255 || !$email
     || !is_string($password) || strlen($password) < 8
-    || $secret === '' || mb_strlen($secret) > 255) {
+    || $secret === '' || $secretLength === false || $secretLength > 255) {
     header('Location: ./cadastro.php?error=Confira%20os%20dados%20e%20use%20uma%20senha%20com%20ao%20menos%208%20caracteres');
     exit;
 }

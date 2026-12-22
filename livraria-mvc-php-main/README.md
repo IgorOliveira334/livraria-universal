@@ -42,7 +42,7 @@ A organização do código utiliza diretórios separados para Controller, DAO e 
 
 ## Requisitos
 
-- PHP 8.2 ou superior com suporte a PDO e PDO MySQL.
+- PHP 8.2 ou superior com suporte a PDO, PDO MySQL e Fileinfo.
 - MySQL ou MariaDB.
 
 ## Como executar localmente
@@ -103,13 +103,23 @@ A organização do código utiliza diretórios separados para Controller, DAO e 
 
    O script só funciona via CLI, armazena senha e chave secreta com `password_hash()` e recusa criar outro administrador quando já existe um. A conta pública criada pelo formulário de cadastro continua sem privilégios administrativos.
 
-6. Inicie o servidor PHP na pasta da aplicação:
+6. Se a instalação já possuía PDFs enviados antes desta atualização, migre-os para fora da pasta pública:
+
+   ```bash
+   php scripts/migrate_private_pdfs.php
+   ```
+
+   Faça backup antes da migração. O comando move somente os arquivos referenciados pela tabela `books`. Em instalações novas, pule esta etapa.
+
+7. Garanta que o usuário do PHP tenha permissão de escrita no diretório `private_uploads/pdfs` (a aplicação o cria automaticamente no primeiro upload). Esse diretório fica fora da pasta pública e não deve ser publicado no Git.
+
+8. Inicie o servidor PHP na pasta da aplicação:
 
    ```bash
    php -S localhost:8000
    ```
 
-7. Acesse [http://localhost:8000](http://localhost:8000).
+9. Acesse [http://localhost:8000](http://localhost:8000).
 
 ## Modelo de dados
 
@@ -138,7 +148,10 @@ O script SQL define tabelas para:
 
   Não execute esse trecho se esses endereços já pertencerem a usuários reais. A atualização do arquivo SQL não altera um banco já criado.
 - As credenciais antigas de demonstração continuam no histórico Git. Elas eram valores de exemplo; não reutilize esses valores. Se alguma credencial real já foi publicada, troque-a imediatamente e considere a remoção do histórico como uma operação separada.
-- Antes de qualquer implantação pública, ainda é necessário concluir a revisão de proteção CSRF em todos os formulários e validar o endurecimento dos uploads de arquivos, além de testar sessões, permissões e fluxos completos.
+- Os formulários de login, cadastro, operações administrativas de livros/autores/compras e logout usam tokens CSRF. Faça uma revisão adicional sempre que criar novos formulários que alterem dados.
+- Uploads de imagens e PDFs são validados por extensão e MIME; PDFs novos ficam fora da pasta pública e só são entregues pela rota autenticada `download_book.php`, após conferir a compra do usuário.
+- Em instalações antigas, execute a migração dos PDFs antes de reabrir a aplicação. O bloqueio em `assets/pdfs/.htaccess` protege o diretório legado em Apache; em outros servidores, configure uma regra equivalente para negar acesso HTTP direto.
+- Antes de uma implantação pública, configure HTTPS, cookies de sessão seguros, backups, permissões do diretório privado e monitore os logs. Os testes automatizados não substituem testes manuais no navegador e no ambiente real.
 
 ## Objetivo de aprendizagem
 

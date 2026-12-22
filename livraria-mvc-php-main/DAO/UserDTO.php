@@ -113,25 +113,51 @@
         }
 
         public function makePurchase($id_book, $id_user) {
-            // Never trust a price supplied by the browser. Read the current
-            // active book price directly from the database before recording it.
-            $bookQuery = $this->con->prepare(
-                "SELECT price FROM books WHERE id = :id_book AND is_active = 1 LIMIT 1"
-            );
-            $bookQuery->execute([':id_book' => $id_book]);
-            $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+            // The catalog price is authoritative; never accept a browser-supplied price.
+            // Locking the book row prevents concurrent duplicate purchases for the same user.
+            $this->con->beginTransaction();
 
-            if (!$book) {
-                return false;
+            try {
+                $bookQuery = $this->con->prepare(
+                    "SELECT price FROM books WHERE id = :id_book AND is_active = 1 FOR UPDATE"
+                );
+                $bookQuery->execute([':id_book' => $id_book]);
+                $book = $bookQuery->fetch(PDO::FETCH_ASSOC);
+
+                if (!$book) {
+                    $this->con->commit();
+                    return false;
+                }
+
+                $existingPurchase = $this->con->prepare(
+                    "SELECT id FROM purchases WHERE id_book = :id_book AND id_user = :id_user LIMIT 1"
+                );
+                $existingPurchase->execute([
+                    ':id_book' => $id_book,
+                    ':id_user' => $id_user
+                ]);
+
+                if ($existingPurchase->fetch(PDO::FETCH_ASSOC)) {
+                    $this->con->commit();
+                    return false;
+                }
+
+                $sql = "INSERT INTO purchases (id_book, id_user, price) VALUES (:id_book, :id_user, :price)";
+                $stmt = $this->con->prepare($sql);
+                $stmt->execute([
+                    ':id_book' => $id_book,
+                    ':id_user' => $id_user,
+                    ':price' => $book['price']
+                ]);
+
+                $this->con->commit();
+                return true;
+            } catch (Throwable $exception) {
+                if ($this->con->inTransaction()) {
+                    $this->con->rollBack();
+                }
+                throw $exception;
             }
-
-            $sql = "INSERT INTO purchases (id_book, id_user, price) VALUES (:id_book, :id_user, :price)";
-            $stmt = $this->con->prepare($sql);
-            return $stmt->execute([
-                ':id_book' => $id_book,
-                ':id_user' => $id_user,
-                ':price' => $book['price']
-            ]);
         }
 
         public function getAllUsers() {

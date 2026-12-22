@@ -102,7 +102,7 @@ require_once __DIR__ . '/csrf.php';
     <div class="bg-white py-16">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Por que escolher a Livraria Universal?</h2>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Recursos do projeto</h2>
           <p class="text-xl text-gray-600">Explore as funcionalidades disponíveis nesta demonstração local.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -135,8 +135,8 @@ require_once __DIR__ . '/csrf.php';
     <div class="bg-gray-50 py-16" id="categorias">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Explore por Categorias</h2>
-          <p class="text-xl text-gray-600">Encontre exatamente o que você está procurando</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Explore o catálogo</h2>
+          <p class="text-xl text-gray-600">Consulte os livros disponíveis na demonstração</p>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
           <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-2 cursor-pointer group">
@@ -189,8 +189,8 @@ require_once __DIR__ . '/csrf.php';
     <div class="bg-white py-16" id="livros">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Pronto para começar sua jornada literária?</h2>
-          <p class="text-xl text-gray-600">Explore nossa vasta coleção de livros e encontre sua próxima leitura favorita</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Conheça o catálogo demonstrativo</h2>
+          <p class="text-xl text-gray-600">Veja os livros fictícios cadastrados para este projeto de portfólio</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -199,10 +199,10 @@ require_once __DIR__ . '/csrf.php';
               <i class="fas fa-book text-3xl"></i>
             </div>
             <h3 class="text-2xl font-bold mb-4">Explorar Catálogo</h3>
-            <p class="text-white/90 mb-6">Descubra milhares de livros organizados por categoria, autor e preço</p>
+            <p class="text-white/90 mb-6">Consulte os livros de demonstração disponíveis</p>
             <a href="./catalogo.php" class="bg-white text-primary px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors duration-300 inline-block">
               <i class="fas fa-search mr-2"></i>
-              Ver Catálogo Completo
+              Ver catálogo
             </a>
           </div>
           
@@ -211,7 +211,7 @@ require_once __DIR__ . '/csrf.php';
               <i class="fas fa-list text-3xl"></i>
             </div>
             <h3 class="text-2xl font-bold mb-4">Navegar por Categorias</h3>
-            <p class="text-white/90 mb-6">Encontre exatamente o que procura com nossos filtros inteligentes</p>
+            <p class="text-white/90 mb-6">Experimente os filtros de busca e ordenação do catálogo</p>
             <a href="./catalogo.php#filtros" class="bg-white text-gray-800 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors duration-300 inline-block">
               <i class="fas fa-filter mr-2"></i>
               Filtrar Livros

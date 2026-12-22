@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../csrf.php';
+require_once __DIR__ . '/../DAO/PrivateStorage.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
@@ -25,7 +26,7 @@ $_POST['csrf_token'] = $firstToken;
 csrf_validate();
 
 $applicationRoot = realpath(__DIR__ . '/..');
-$privatePdfPath = dirname(__DIR__, 2) . '/private_uploads/pdfs';
+$privatePdfPath = private_pdf_storage_directory();
 securityExpect(
     $applicationRoot !== false && strpos($privatePdfPath, $applicationRoot . DIRECTORY_SEPARATOR) !== 0,
     'armazenamento privado de PDFs deve ficar fora do document root da aplicação'

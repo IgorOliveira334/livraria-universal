@@ -23,6 +23,15 @@ if (!is_dir($privateDirectory)
 
 $query = $con->query("SELECT DISTINCT file FROM books WHERE file IS NOT NULL AND file <> ''");
 $files = $query->fetchAll(PDO::FETCH_COLUMN);
+
+// Also move orphaned legacy PDFs that are no longer referenced by a book row.
+$legacyFiles = is_dir($publicDirectory) ? glob($publicDirectory . '*') : [];
+foreach ($legacyFiles ?: [] as $legacyPath) {
+    if (is_file($legacyPath) && strtolower(pathinfo($legacyPath, PATHINFO_EXTENSION)) === 'pdf') {
+        $files[] = basename($legacyPath);
+    }
+}
+$files = array_values(array_unique($files));
 $moved = 0;
 $missing = [];
 

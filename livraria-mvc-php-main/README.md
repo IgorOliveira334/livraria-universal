@@ -111,7 +111,7 @@ A organização do código utiliza diretórios separados para Controller, DAO e 
 
    Faça backup antes da migração. O comando move somente os arquivos referenciados pela tabela `books`. Em instalações novas, pule esta etapa.
 
-7. Garanta que o usuário do PHP tenha permissão de escrita no diretório `private_uploads/pdfs` (a aplicação o cria automaticamente no primeiro upload). Esse diretório fica fora da pasta pública e não deve ser publicado no Git.
+7. Garanta que o usuário do PHP tenha permissão de escrita no diretório privado de PDFs (a aplicação o cria automaticamente no primeiro upload). Por padrão, ele fica em `private_uploads/pdfs`, um nível acima do `DOCUMENT_ROOT`. Se seu servidor usar uma estrutura diferente, defina `LIVRARIA_PRIVATE_STORAGE_DIR` com o caminho absoluto do diretório-base privado (a aplicação acrescentará `pdfs`). Use a mesma variável ao executar a migração de PDFs antigos. Esse diretório não deve ser publicado no Git nem exposto por HTTP.
 
 8. Inicie o servidor PHP na pasta da aplicação:
 
